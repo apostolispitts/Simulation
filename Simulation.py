@@ -215,10 +215,6 @@ class ScenarioC_Intersection(BaseScenarioEnv):
         collision = 0
         success = 0
 
-        # action decoding
-        # WAIT: do nothing
-        # CREEP: improves progress slowly (like inching forward) and consumes time
-        # COMMIT: attempt to cross now
         if action == 0:  # WAIT
             pass
         elif action == 1:  # CREEP
@@ -384,9 +380,8 @@ def run_scenario(env_factory, scenario_label: str, gamma: float, eps_s: float,
 
 
 if __name__ == "__main__":
-    # These are the knobs you will report in Chapter 7
     gamma = 0.99
-    eps_s = 0.05        # your safety target for empirical illustration
+    eps_s = 0.05        # target collision probability for Lemma 1 bound (tune this to see how it affects the bound and results)
     train_eps = 20000   # training episodes
     eval_eps = 10000    # evaluation rollouts (thousands, as requested)
 
